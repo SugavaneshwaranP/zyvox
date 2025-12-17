@@ -17,6 +17,9 @@ const Navbar = () => {
         { name: 'Home', href: '#home' },
         { name: 'Destinations', href: '#destinations' },
         { name: 'AI Planner', href: '#features' },
+        { name: 'Pricing', href: '#pricing' },
+
+
         { name: 'About', href: '#about' },
     ];
 
