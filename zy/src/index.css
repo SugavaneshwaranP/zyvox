@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Extracted Colors */
+  --cl-orange: #ff6d38;
+  --cl-purple: #7a78ff;
+  --cl-lime: #c7ff69;
+  --cl-white: #fdf9f0;
+  --cl-black: #141414;
+  --cl-yellow: #ffc412;
+  --cl-green: #00a652;
+  --cl-blue: #478bff;
+
+  --cl-yellow-300: #ffeeba;
+  --cl-orange-300: #ffcdba;
+  --cl-blue-300: #b9ddfd;
+  --cl-purple-300: #ccf;
+  --cl-purple-100: #e7ebff;
+
+  /* Spacing */
+  --sideMargin: 8rem;
+  --sideMarginMobile: 2.4rem;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+
+  /* Easing */
+  --n-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --n-in-out: cubic-bezier(0.84, 0, 0.16, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  /* 1rem = 10px */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cl-white);
+  /* Default based on body.home */
+  color: var(--cl-black);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Utilities */
+.text-headline1 {
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+}
+
+@media (min-width: 769px) {
+  .text-headline1 {
+    font-size: 13rem;
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--sideMarginMobile);
+}
+
+@media (min-width: 769px) {
+  .container {
+    padding: 0 var(--sideMargin);
+  }
+}
+
+/* --- New Global Styles for nvg8.io Vibe --- */
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --border-light: rgba(255, 255, 255, 0.1);
+  --glow-purple: rgba(122, 120, 255, 0.5);
+  --glow-orange: rgba(255, 109, 56, 0.5);
+  --glow-lime: rgba(199, 255, 105, 0.5);
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--cl-purple) 0%, var(--cl-orange) 50%, var(--cl-yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-lime {
+  background: linear-gradient(135deg, var(--cl-lime) 0%, var(--cl-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom Grid for Destinations */
+.grid-destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.destination-card {
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+/* --- Smoke Blast Animation --- */
+.blast-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blast-wave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  /* Brighter blending */
+  filter: blur(40px);
+  opacity: 0;
+}
+
+.blast-animate {
+  animation: smokeBlast 4s infinite ease-out;
+}
+
+@keyframes smokeBlast {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  40% {
+    opacity: 0.8;
+  }
+
+  100% {
+    width: 150vw;
+    height: 150vw;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+.destination-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.destination-card:hover .destination-bg {
+  transform: scale(1.1);
+}
+
+.destination-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  z-index: 1;
+}
+
+/* Neon Input Styles */
+.input-neon {
+  background: rgba(134, 115, 115, 0.05);
+  border: 1px solid var(--border-light);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.input-neon:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--cl-purple);
+  box-shadow: 0 0 15px var(--glow-purple);
+}

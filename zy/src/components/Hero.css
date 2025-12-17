@@ -1,0 +1,241 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 8rem;
+    /* Navbar offset */
+}
+
+/* Advanced CSS Gradients with Blurs */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: var(--cl-white);
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    will-change: transform;
+}
+
+.blob-1 {
+    width: 60vw;
+    height: 60vw;
+    background: var(--cl-purple);
+    top: -20%;
+    left: -10%;
+    mix-blend-mode: multiply;
+    animation: float 20s infinite ease-in-out;
+}
+
+.blob-2 {
+    width: 50vw;
+    height: 50vw;
+    background: var(--cl-orange);
+    bottom: -10%;
+    right: -10%;
+    mix-blend-mode: multiply;
+    animation: float 25s infinite ease-in-out reverse;
+}
+
+.blob-3 {
+    width: 40vw;
+    height: 40vw;
+    background: var(--cl-lime);
+    top: 40%;
+    left: 30%;
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+    animation: pulse 15s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(5%, 10%) rotate(5deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--cl-black);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(5px);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--cl-black);
+}
+
+.hero-title .line {
+    display: block;
+}
+
+.hero-desc {
+    margin-top: 3rem;
+    font-size: 1.8rem;
+    max-width: 40rem;
+    color: var(--cl-black);
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+.btn-download {
+    margin-top: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 5rem;
+    padding: 0 2.5rem;
+    background: var(--cl-lime);
+    color: var(--cl-black);
+    border: 1px solid var(--cl-black);
+    border-radius: 2.5rem;
+    font-weight: 700;
+    font-size: 1.4rem;
+    transition: all 0.3s var(--n-out);
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(199, 255, 105, 0.3);
+}
+
+.btn-download:hover {
+    border-radius: 1rem;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(199, 255, 105, 0.5);
+}
+
+.chrome-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Floating icons decoration */
+.floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.icon-float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    animation: floatIcon 6s ease-in-out infinite;
+}
+
+.icon-float svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--cl-black);
+    opacity: 0.8;
+}
+
+.icon-plane {
+    top: 15%;
+    left: 10%;
+    transform: rotate(-10deg);
+    animation-delay: 0s;
+}
+
+.icon-suitcase {
+    top: 55%;
+    right: 12%;
+    transform: rotate(10deg);
+    border-radius: 16px;
+    background: var(--cl-purple-100);
+    animation-delay: 2s;
+}
+
+.icon-map {
+    bottom: 15%;
+    left: 18%;
+    transform: rotate(5deg);
+    border-radius: 50%;
+    background: var(--cl-blue-300);
+    animation-delay: 1s;
+}
+
+@keyframes floatIcon {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(var(--r, 0deg));
+    }
+}
+
+/* Responsive */
+@media (min-width: 769px) {
+    .hero-desc {
+        font-size: 2rem;
+        max-width: 60rem;
+    }
+}
